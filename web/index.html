@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="هم‌مسیر، نمونه آموزشی درخواست خودرو">
+  <title>هم‌مسیر | سفر شهری</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 17-1 2m15-2 1 2M4 10l2-5h12l2 5M3 11l1-1h16l1 1v6H3zM7 14h1m8 0h1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5H5a2 2 0 0 0-2 2v12h17v-4M3 8h18v7h-5a3.5 3.5 0 0 1 0-7m1 3.5h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6M8 12h12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H4v16h6m4-13 5 5-5 5m5-5H9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="هم‌مسیر، صفحه اصلی"><span class="brand-icon"><svg><use href="#i-car"/></svg></span><span>هم‌مسیر<small>آزمایشگاه سفر شهری</small></span></a>
+      <span class="demo-badge"><span></span> محیط آزمایشی</span>
+      <button id="refresh" class="icon-button" type="button" aria-label="به‌روزرسانی" title="به‌روزرسانی" hidden><svg><use href="#i-refresh"/></svg></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">ساده، شفاف، همراه</p><h1 id="greeting">مسیر بعدی تو کجاست؟</h1><p id="subtitle">سفر شهری را از درخواست تا رسیدن تجربه کن.</p></div>
+      <span class="avatar" aria-hidden="true"><svg><use href="#i-user"/></svg></span>
+    </section>
+    <div class="role-switch" aria-label="انتخاب نقش آزمایشی">
+      <button type="button" data-role="passenger" aria-pressed="true"><svg><use href="#i-user"/></svg> مسافر</button>
+      <button type="button" data-role="driver" aria-pressed="false"><svg><use href="#i-car"/></svg> راننده</button>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="login" class="panel login">
+      <div class="section-head"><div class="step-badge">۰۱</div><div><h2 id="login-title">ورود مسافر</h2><p>توکن حساب آزمایشی را وارد کن.</p></div></div>
+      <form id="login-form">
+        <label for="token">توکن ورود</label>
+        <input id="token" type="password" dir="ltr" required maxlength="256" autocomplete="off" spellcheck="false" placeholder="Demo access token">
+        <button class="primary" type="submit">ورود به حساب <svg><use href="#i-arrow"/></svg></button>
+      </form>
+      <details class="help"><summary>از کجا توکن بگیرم؟</summary><p>در ترمینال پروژه دستور زیر را اجرا کن و توکن مربوط به مسافر یا راننده را کپی کن. توکن فقط در حافظه همین صفحه نگه داشته می‌شود.</p><code dir="ltr">python seed_demo.py</code></details>
+    </section>
+    <div id="app" hidden>
+      <section id="home" class="page">
+        <div class="hero">
+          <div class="hero-copy"><span class="hero-kicker">همراه هر مسیر</span><h2 id="hero-title">یک قدم تا حرکت</h2><p id="hero-subtitle">مبدأ و مقصدت را مشخص کن.</p><span class="hero-tag">تصویر مفهومی · بدون GPS</span></div>
+          <svg class="hero-art" viewBox="0 0 310 210" role="img" aria-label="تصویر مفهومی مسیر، نه نقشه واقعی">
+            <defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M0 0H35V35" fill="none" stroke="#88ae9b" stroke-opacity=".23" stroke-width="1"/></pattern></defs>
+            <rect width="310" height="210" fill="url(#grid)"/>
+            <g fill="#bfd5bb" opacity=".8"><rect x="22" y="13" width="58" height="47" rx="8"/><rect x="117" y="14" width="62" height="55" rx="9"/><rect x="206" y="81" width="72" height="40" rx="8"/><rect x="16" y="143" width="55" height="50" rx="8"/><rect x="151" y="149" width="66" height="46" rx="8"/></g>
+            <g fill="none" stroke="#f5f6e8" stroke-width="17" stroke-linecap="round"><path d="M-10 104H94V-10M-5 130H125V220M190-5V110H320M285-5V210"/></g>
+            <path d="M48 105H94V79Q94 69 104 69H190V110H248" stroke="#164f3a" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+            <circle cx="48" cy="105" r="13" fill="#164f3a" stroke="#fff" stroke-width="4"/><circle cx="248" cy="110" r="13" fill="#ffb967" stroke="#fff" stroke-width="4"/>
+            <g transform="translate(104 69) rotate(0)"><rect x="-13" y="-8" width="29" height="16" rx="5" fill="#18372c" stroke="#fff" stroke-width="2"/><rect x="-4" y="-5" width="10" height="10" rx="2" fill="#a0e3c7"/></g>
+          </svg>
+        </div>
+        <section id="active-panel" class="panel" hidden><div class="section-head"><div class="step-badge"><svg><use href="#i-car"/></svg></div><div><h2>سفر فعال</h2><p>وضعیت سفر از سرور دریافت می‌شود.</p></div></div><div id="active-content"></div></section>
+        <section id="request-panel" class="panel" hidden>
+          <div class="section-head"><div class="step-badge"><svg><use href="#i-pin"/></svg></div><div><h2>درخواست خودرو</h2><p>مسافت را فعلاً دستی وارد کن.</p></div></div>
+          <form id="ride-form">
+            <div class="route-fields">
+              <div><span class="route-dot origin"></span><div><label for="pickup">مبدأ</label><input id="pickup" required maxlength="200" placeholder="مثلاً میدان آزادی"></div></div>
+              <div><span class="route-dot destination"></span><div><label for="destination">مقصد</label><input id="destination" required maxlength="200" placeholder="مثلاً میدان ولیعصر"></div></div>
+            </div>
+            <label for="distance">مسافت تقریبی (کیلومتر)</label>
+            <input id="distance" type="number" inputmode="decimal" min="0.1" max="200" step="0.1" value="8" required dir="ltr">
+            <div id="quote-box" class="quote" hidden><div><small>کرایه آزمایشی</small><strong id="quote-value">—</strong><small>ریال</small></div><span>اعتبار کیف پول<br><b id="quote-balance">—</b></span></div>
+            <button type="submit" class="primary" id="quote-button">محاسبه هزینه <svg><use href="#i-arrow"/></svg></button>
+            <button type="button" class="primary" id="request-button" hidden>تأیید و درخواست سفر <svg><use href="#i-arrow"/></svg></button>
+          </form>
+          <p class="fineprint">کرایه صرفاً آموزشی است؛ مسافت با نقشه محاسبه نمی‌شود.</p>
+        </section>
+        <section id="offers-panel" class="panel" hidden><div class="section-head"><div class="step-badge"><svg><use href="#i-car"/></svg></div><div><h2>درخواست‌های موجود</h2><p>جزئیات مسیر پس از پذیرش نمایش داده می‌شود.</p></div></div><div id="offers"></div></section>
+        <div class="quick-card"><span class="quick-icon"><svg><use href="#i-wallet"/></svg></span><div><small>کیف پول آزمایشی</small><strong id="quick-balance">—</strong><small>ریال</small></div><button type="button" class="text-button" data-page="wallet">جزئیات <svg><use href="#i-arrow"/></svg></button></div>
+      </section>
+      <section id="trips" class="page panel" hidden><div class="section-head"><div class="step-badge"><svg><use href="#i-clock"/></svg></div><div><h2>سفرهای من</h2><p>سفرهای قبلی و وضعیت آن‌ها</p></div></div><div id="trips-list"></div></section>
+      <section id="wallet" class="page" hidden><div class="wallet-hero"><p>موجودی قابل استفاده</p><strong id="wallet-balance">—</strong><span>ریال · اعتبار آزمایشی</span><svg><use href="#i-wallet"/></svg></div><div class="panel"><div class="section-head"><div class="step-badge"><svg><use href="#i-clock"/></svg></div><div><h2>تراکنش‌ها</h2><p>برداشت، بازگشت وجه و تسویه</p></div></div><div id="wallet-list"></div></div></section>
+      <footer class="account"><span id="account-name"></span><button type="button" id="logout" class="text-button"><svg><use href="#i-exit"/></svg> خروج از این حساب</button></footer>
+    </div>
+  </main>
+  <nav id="nav" class="bottom-nav" aria-label="ناوبری اصلی" hidden><div>
+    <button data-page="home" aria-current="page"><svg><use href="#i-home"/></svg><span>خانه</span></button>
+    <button data-page="trips"><svg><use href="#i-clock"/></svg><span>سفرها</span></button>
+    <button data-page="wallet"><svg><use href="#i-wallet"/></svg><span>کیف پول</span></button>
+  </div></nav>
+  <dialog id="confirm-dialog"><h2 id="confirm-title">تأیید عملیات</h2><p id="confirm-text"></p><form method="dialog" class="dialog-actions"><button value="no" class="secondary">انصراف</button><button value="yes" class="primary" id="confirm-yes">تأیید</button></form></dialog>
+</body>
+</html>

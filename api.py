@@ -3,7 +3,8 @@ import os
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
@@ -22,6 +23,24 @@ def create_app(path):
     app=FastAPI(title="Ride Platform Lab",version="0.1.0",
                 description="Local educational ride-hailing API. Simulated fares and wallet only.")
     bearer=HTTPBearer(auto_error=False)
+    web_dir=Path(__file__).resolve().parent/"web"
+    app.mount("/assets",StaticFiles(directory=web_dir),name="assets")
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response=await call_next(request)
+        response.headers["X-Content-Type-Options"]="nosniff"
+        response.headers["Referrer-Policy"]="no-referrer"
+        response.headers["X-Frame-Options"]="DENY"
+        if request.url.path == "/" or request.url.path.startswith("/assets/"):
+            response.headers["Content-Security-Policy"]="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        else:
+            response.headers["Cache-Control"]="no-store"
+        return response
+
+    @app.get("/",include_in_schema=False)
+    def web_app():
+        return FileResponse(web_dir/"index.html",headers={"Cache-Control":"no-cache"})
 
     @app.exception_handler(DomainError)
     def domain_error(request: Request, error: DomainError):
