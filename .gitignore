@@ -1,1 +1,10 @@
 /db1.py
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/data/
+*.db-wal
+*.db-shm
+*.db-journal
+.env
