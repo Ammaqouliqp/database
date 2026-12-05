@@ -57,7 +57,27 @@ class RideStore:
 
     def initialize(self):
         with self.connection() as db:
-            db.executescript(SCHEMA.read_text(encoding="utf-8"))
+            # Never initialize over the old example.db or an unrelated database.
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                app_id=db.execute("PRAGMA application_id").fetchone()[0]
+                version=db.execute("PRAGMA user_version").fetchone()[0]
+                tables=db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()
+                if app_id == 1380533317 and version == 1:
+                    db.commit()
+                    return
+                if app_id or version or tables:
+                    raise DomainError("Database is not an empty or supported Ride Platform database.",422)
+                # Execute the known schema one statement at a time in this transaction.
+                for statement in SCHEMA.read_text(encoding="utf-8").split(";"):
+                    if statement.strip():
+                        db.execute(statement)
+                db.execute("PRAGMA application_id=1380533317")
+                db.execute("PRAGMA user_version=1")
+                db.commit()
+            except BaseException:
+                db.rollback()
+                raise
 
     def provision(self, phone, name, role, balance=0, plate=None, model=None):
         """Local operator/demo provisioning, never exposed as a public API."""
